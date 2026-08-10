@@ -1,0 +1,27 @@
+{
+  "name": "embarque",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema de gestão de viagens, embarques e pagamentos — Embarque Jardineiras",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yml,yaml}\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @embarque/api db:migrate",
+    "db:seed": "pnpm --filter @embarque/api db:seed",
+    "dev:api": "pnpm --filter @embarque/api dev"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  }
+}

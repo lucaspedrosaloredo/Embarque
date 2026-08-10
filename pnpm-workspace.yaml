@@ -1,0 +1,13 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# pnpm 10 não roda scripts de postinstall por padrão. Estes precisam rodar:
+# o Prisma gera o client tipado no postinstall, e o esbuild/swc baixam binários.
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - '@nestjs/core'
+  - '@swc/core'
+  - esbuild
+  - prisma

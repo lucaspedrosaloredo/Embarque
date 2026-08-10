@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: embarque-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-embarque}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-embarque}
+      POSTGRES_DB: ${POSTGRES_DB:-embarque}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - embarque-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-embarque} -d ${POSTGRES_DB:-embarque}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  embarque-postgres-data:
