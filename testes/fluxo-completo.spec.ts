@@ -182,3 +182,80 @@ test('o histórico encontra a viagem por motorista', async ({ page }) => {
   await expect(page.getByText('1 viagem encontrada')).toBeVisible();
   await expect(page.getByText('1 de 3 embarcaram')).toBeVisible();
 });
+
+test('o ADM corrige o nome de um passageiro digitado errado', async ({ page }) => {
+  await entrar(page, ADM.email, ADM.senha);
+  await page.goto('/viagens');
+  await page.getByRole('link', { name: /passageiros/ }).first().click();
+
+  // A Carla foi cadastrada sem ponto e sem valor; vamos completar os dados.
+  const linha = page.locator('li').filter({ hasText: 'Carla Dias' });
+  await linha.getByRole('link', { name: 'Editar' }).click();
+
+  // Espera a página de edição abrir. Sem isso, o preenchimento cairia no campo
+  // "Nome" do formulário de adicionar, que ainda está na tela anterior.
+  await expect(page.getByRole('heading', { name: 'Editar passageiro' })).toBeVisible();
+
+  await page.getByLabel('Nome').fill('Carla Dias Souza');
+  await page.getByLabel('Ponto de embarque').selectOption({ label: 'Praça da Matriz' });
+  await page.getByLabel('Valor (opcional)').fill('30,00');
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+
+  await expect(page.getByText('Carla Dias Souza')).toBeVisible();
+  await expect(page.getByText('R$ 30,00')).toBeVisible();
+});
+
+test('o ADM edita a viagem sem perder os passageiros', async ({ page }) => {
+  await entrar(page, ADM.email, ADM.senha);
+  await page.goto('/viagens');
+  await page.getByRole('link', { name: /passageiros/ }).first().click();
+  await page.getByRole('link', { name: 'Editar viagem' }).click();
+  await expect(page.getByRole('heading', { name: 'Editar viagem' })).toBeVisible();
+
+  await page.getByLabel('Observação (opcional)').fill('Grupo da terceira idade');
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+
+  await expect(page.getByText('Grupo da terceira idade')).toBeVisible();
+  await expect(page.getByText('Lista de passageiros (3)')).toBeVisible();
+});
+
+test('a lista para imprimir traz todos os passageiros', async ({ page }) => {
+  await entrar(page, ADM.email, ADM.senha);
+  await page.goto('/viagens');
+  await page.getByRole('link', { name: /passageiros/ }).first().click();
+  await page.getByRole('link', { name: 'Imprimir lista' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Lista de embarque' })).toBeVisible();
+  await expect(page.getByText('Ana Souza')).toBeVisible();
+  await expect(page.getByText('Carla Dias Souza')).toBeVisible();
+  await expect(page.getByText(/Assinatura do motorista/)).toBeVisible();
+});
+
+test('o motorista troca a própria senha e entra com ela', async ({ page }) => {
+  const novaSenha = 'NovaSenha@789';
+
+  await entrar(page, MOTORISTA.email, MOTORISTA.senha);
+  await page.goto('/conta');
+
+  // Senha atual errada não deixa trocar.
+  await page.getByLabel('Senha atual').fill('chute-errado-123');
+  await page.getByLabel('Nova senha', { exact: true }).fill(novaSenha);
+  await page.getByLabel('Repita a nova senha').fill(novaSenha);
+  await page.getByRole('button', { name: 'Trocar senha' }).click();
+  await expect(page.getByText('A senha atual está incorreta.')).toBeVisible();
+
+  // Com a senha certa, funciona.
+  await page.getByLabel('Senha atual').fill(MOTORISTA.senha);
+  await page.getByLabel('Nova senha', { exact: true }).fill(novaSenha);
+  await page.getByLabel('Repita a nova senha').fill(novaSenha);
+  await page.getByRole('button', { name: 'Trocar senha' }).click();
+  await expect(page.getByText('Senha trocada.')).toBeVisible();
+
+  // A tela de conta não tem cabeçalho; voltamos para sair.
+  await page.goto('/motorista');
+  await page.getByRole('button', { name: 'Sair' }).click();
+  await expect(page).toHaveURL(/\/login/);
+
+  await entrar(page, MOTORISTA.email, novaSenha);
+  await expect(page).toHaveURL(/\/motorista/);
+});

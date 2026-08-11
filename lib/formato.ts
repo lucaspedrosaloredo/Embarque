@@ -28,6 +28,21 @@ export function formatarDinheiro(centavos: number | null): string {
   );
 }
 
+/**
+ * Devolve a data no formato que o campo `datetime-local` do HTML entende
+ * ("2026-08-12T08:00"), já no horário de São Paulo — senão o formulário de
+ * edição abriria mostrando o horário em UTC, três horas adiantado.
+ */
+export function paraCampoDataHora(data: Date): string {
+  const partes = new Intl.DateTimeFormat('sv-SE', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: FUSO,
+  }).format(data);
+
+  return partes.replace(' ', 'T');
+}
+
 /** Converte "45,00" ou "45.00" digitado pelo usuário em 4500 centavos. */
 export function paraCentavos(valor: string): number | null {
   const limpo = valor.trim().replace(/\./g, '').replace(',', '.');

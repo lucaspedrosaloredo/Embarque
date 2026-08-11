@@ -13,9 +13,12 @@ export function Cabecalho({ usuario, atalhos }: { usuario: UsuarioLogado; atalho
         </Link>
 
         <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-gray-600 sm:inline">
-            {usuario.nome} · {usuario.perfil === 'ADM' ? 'Administrador' : 'Motorista'}
-          </span>
+          <Link href="/conta" className="text-sm text-gray-600 underline hover:text-gray-900">
+            <span className="hidden sm:inline">
+              {usuario.nome} · {usuario.perfil === 'ADM' ? 'Administrador' : 'Motorista'}
+            </span>
+            <span className="sm:hidden">Minha conta</span>
+          </Link>
           <form action={sair}>
             <button type="submit" className="text-sm text-gray-600 underline hover:text-gray-900">
               Sair

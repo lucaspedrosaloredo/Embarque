@@ -76,6 +76,19 @@ export default async function DetalheViagem({ params }: PageProps<'/viagens/[id]
       </div>
 
       <div className="flex flex-wrap gap-2">
+        <Link
+          href={`/viagens/${viagem.id}/editar`}
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50"
+        >
+          Editar viagem
+        </Link>
+        <Link
+          href={`/viagens/${viagem.id}/imprimir`}
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50"
+        >
+          Imprimir lista
+        </Link>
+
         {(
           [
             ['EM_ANDAMENTO', 'Iniciar viagem'],
@@ -166,11 +179,19 @@ export default async function DetalheViagem({ params }: PageProps<'/viagens/[id]
                   </p>
                 </div>
 
-                <form action={removerPassageiro.bind(null, passageiro.id)}>
-                  <button type="submit" className="text-sm text-red-700 underline">
-                    Remover
-                  </button>
-                </form>
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                  <Link
+                    href={`/passageiros/${passageiro.id}/editar`}
+                    className="text-sm text-gray-600 underline"
+                  >
+                    Editar
+                  </Link>
+                  <form action={removerPassageiro.bind(null, passageiro.id)}>
+                    <button type="submit" className="text-sm text-red-700 underline">
+                      Remover
+                    </button>
+                  </form>
+                </div>
               </li>
             ))}
           </ul>

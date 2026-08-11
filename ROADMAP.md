@@ -131,12 +131,18 @@ quando.
 
 ---
 
-## Etapa 8 — Acabamento ⬜
+## Etapa 8 — Acabamento 🔄
 
-Só depois do sistema já estar em uso de verdade, e de preferência guiado pelo que
-incomodar na prática:
+Feito enquanto a publicação na Vercel não acontecia:
 
-- Imprimir ou exportar a lista de embarque (útil como plano B se o celular falhar)
+- ✅ Imprimir a lista de embarque (plano B se o celular falhar), com quadradinhos
+  para marcar à mão e linha para a assinatura do motorista
+- ✅ Editar viagem e editar passageiro, para corrigir um nome digitado errado sem
+  precisar apagar e cadastrar de novo
+- ✅ Cada pessoa troca a própria senha, conferindo a senha atual antes
+
+Ainda a fazer, e de preferência guiado pelo que incomodar no uso real:
+
 - Importar passageiros de uma planilha
 - Relatório de passageiros por mês
 - Melhorias de visual e usabilidade
