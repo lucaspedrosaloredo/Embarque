@@ -1,13 +1,9 @@
-packages:
-  - 'apps/*'
-  - 'packages/*'
+ignoredBuiltDependencies:
+  - unrs-resolver
 
-# pnpm 10 não roda scripts de postinstall por padrão. Estes precisam rodar:
-# o Prisma gera o client tipado no postinstall, e o esbuild/swc baixam binários.
+# O pnpm 10 não roda scripts de instalação por padrão. Estes precisam rodar:
+# o Prisma baixa os binários que falam com o Postgres, e o sharp otimiza imagens.
 onlyBuiltDependencies:
-  - '@prisma/client'
   - '@prisma/engines'
-  - '@nestjs/core'
-  - '@swc/core'
-  - esbuild
   - prisma
+  - sharp

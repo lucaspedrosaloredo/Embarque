@@ -1,0 +1,132 @@
+// Modelo de dados do Embarque.
+//
+// São cinco tabelas. Repare que PASSAGEIRO NÃO É USUÁRIO: ele não faz login,
+// é apenas um nome na lista de uma viagem. Isso simplifica bastante o sistema.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Só existem dois perfis, e é de propósito.
+enum Perfil {
+  ADM
+  MOTORISTA
+}
+
+enum SituacaoViagem {
+  PLANEJADA
+  EM_ANDAMENTO
+  CONCLUIDA
+  CANCELADA
+}
+
+enum SituacaoPagamento {
+  PENDENTE
+  PAGO
+}
+
+/// Quem entra no sistema: o pessoal do escritório (ADM) e os motoristas.
+model Usuario {
+  id           String   @id @default(cuid())
+  nome         String
+  email        String   @unique
+  /// Nunca guardamos a senha em si, só o resultado embaralhado dela.
+  senhaHash    String
+  perfil       Perfil   @default(MOTORISTA)
+  ativo        Boolean  @default(true)
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  viagensComoMotorista Viagem[]           @relation("MotoristaDaViagem")
+  embarquesMarcados    PassageiroViagem[] @relation("EmbarqueMarcadoPor")
+  pagamentosMarcados   PassageiroViagem[] @relation("PagamentoMarcadoPor")
+
+  @@map("usuarios")
+}
+
+/// As jardineiras.
+model Veiculo {
+  id         String   @id @default(cuid())
+  nome       String
+  placa      String   @unique
+  capacidade Int
+  ativo      Boolean  @default(true)
+  criadoEm   DateTime @default(now())
+
+  viagens Viagem[]
+
+  @@map("veiculos")
+}
+
+/// Os locais onde a jardineira para para pegar gente.
+model PontoEmbarque {
+  id       String   @id @default(cuid())
+  nome     String   @unique
+  /// Define a sequência das paradas na lista do motorista.
+  ordem    Int      @default(0)
+  ativo    Boolean  @default(true)
+  criadoEm DateTime @default(now())
+
+  passageiros PassageiroViagem[]
+
+  @@map("pontos_embarque")
+}
+
+/// Uma saída da jardineira: quando, com qual veículo e qual motorista.
+model Viagem {
+  id           String         @id @default(cuid())
+  saidaEm      DateTime
+  veiculoId    String
+  motoristaId  String
+  situacao     SituacaoViagem @default(PLANEJADA)
+  /// Campo livre, útil enquanto não se sabe se a viagem precisa de nome ou destino.
+  observacao   String?
+  criadoEm     DateTime       @default(now())
+  atualizadoEm DateTime       @updatedAt
+
+  veiculo     Veiculo            @relation(fields: [veiculoId], references: [id])
+  motorista   Usuario            @relation("MotoristaDaViagem", fields: [motoristaId], references: [id])
+  passageiros PassageiroViagem[]
+
+  @@index([saidaEm])
+  @@index([motoristaId])
+  @@map("viagens")
+}
+
+/// Cada linha da lista de embarque. É aqui que mora o coração do sistema.
+model PassageiroViagem {
+  id              String  @id @default(cuid())
+  viagemId        String
+  nome            String
+  documento       String?
+  pontoEmbarqueId String?
+
+  /// Guardado em centavos para evitar erro de arredondamento com dinheiro.
+  valorCentavos Int?
+
+  situacaoPagamento     SituacaoPagamento @default(PENDENTE)
+  /// Quem marcou o pagamento e quando — normalmente o motorista, que é quem cobra.
+  pagamentoMarcadoPorId String?
+  pagamentoMarcadoEm    DateTime?
+
+  embarcou       Boolean   @default(false)
+  /// A hora exata da marcação. É o que substitui o risco na prancheta.
+  embarcadoEm    DateTime?
+  embarcadoPorId String?
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  viagem            Viagem         @relation(fields: [viagemId], references: [id], onDelete: Cascade)
+  pontoEmbarque     PontoEmbarque? @relation(fields: [pontoEmbarqueId], references: [id])
+  embarcadoPor      Usuario?       @relation("EmbarqueMarcadoPor", fields: [embarcadoPorId], references: [id])
+  pagamentoMarcadoPor Usuario?     @relation("PagamentoMarcadoPor", fields: [pagamentoMarcadoPorId], references: [id])
+
+  @@index([viagemId])
+  @@map("passageiros_viagem")
+}

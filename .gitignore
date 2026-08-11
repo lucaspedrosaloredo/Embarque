@@ -2,20 +2,25 @@
 node_modules/
 .pnpm-store/
 
+# Next.js
+.next/
+out/
+next-env.d.ts
+
 # Build
-dist/
 build/
 *.tsbuildinfo
-.next/
+
+# Prisma gera o client aqui durante a instalação e o build
+/generated
 
 # Ambiente — nunca commitar segredos reais
 .env
 .env.local
 .env.*.local
 
-# Prisma
-apps/api/prisma/*.db
-apps/api/prisma/*.db-journal
+# Vercel
+.vercel
 
 # Testes
 coverage/

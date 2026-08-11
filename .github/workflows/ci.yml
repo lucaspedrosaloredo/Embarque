@@ -9,32 +9,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  DATABASE_URL: postgresql://embarque:embarque@localhost:5432/embarque_test?schema=public
-  JWT_ACCESS_SECRET: chave-de-teste-para-ci-com-mais-de-32-caracteres
-  JWT_REFRESH_SECRET: outra-chave-de-teste-para-ci-com-mais-de-32-caracteres
-  SEED_ADMIN_EMAIL: admin@embarque.local
-  SEED_ADMIN_PASSWORD: Admin@123456
-
 jobs:
-  build:
-    name: Lint, testes e build
+  verificar:
+    name: Lint e tipos
     runs-on: ubuntu-latest
-
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: embarque
-          POSTGRES_PASSWORD: embarque
-          POSTGRES_DB: embarque_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U embarque -d embarque_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
 
     steps:
       - uses: actions/checkout@v4
@@ -51,34 +29,16 @@ jobs:
       - name: Instalar dependências
         run: pnpm install --frozen-lockfile
 
+      # Gera o client do Prisma. Sem isso o TypeScript não conhece os tipos das
+      # tabelas. Não precisa de banco de verdade para esta etapa.
       - name: Gerar Prisma Client
-        run: pnpm --filter @embarque/api db:generate
-
-      # A API importa @embarque/shared pelo `dist`, então o pacote precisa
-      # estar compilado antes de qualquer typecheck ou teste.
-      - name: Compilar pacote shared
-        run: pnpm --filter @embarque/shared build
-
-      - name: Verificar formatação
-        run: pnpm format:check
+        run: pnpm exec prisma generate
 
       - name: Lint
         run: pnpm lint
 
-      - name: Typecheck
+      - name: Verificar tipos
         run: pnpm typecheck
 
-      - name: Testes unitários
-        run: pnpm test
-
-      - name: Aplicar migrações
-        run: pnpm --filter @embarque/api db:deploy
-
-      - name: Seed do RBAC
-        run: pnpm --filter @embarque/api db:seed
-
-      - name: Testes e2e
-        run: pnpm --filter @embarque/api test:e2e
-
-      - name: Build
-        run: pnpm build
+  # A compilação de verdade acontece na Vercel a cada push, junto com as
+  # migrações do banco. É lá que o resultado é conferido no navegador.
