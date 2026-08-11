@@ -26,6 +26,7 @@ e vai riscando quem embarcou. O sistema substitui essa prancheta.
 | -------------------- | --------------------------------------------------------------------- |
 | Unidades / filiais   | **Uma só.** Nenhuma tela pergunta "de qual unidade".                  |
 | Pagamento            | Apenas marcar **pago / pendente** à mão. Sem cobrança online.         |
+| Quem cobra           | **O motorista.** Ele recebe no embarque e marca "pago" no celular.    |
 | Poltrona / assento   | **Não existe.** Lugar é livre.                                        |
 | Ponto de embarque    | **Existe.** A jardineira para em vários pontos para pegar gente.      |
 | Passageiro faz login | **Não.** Passageiro é só um nome na lista, não é usuário do sistema.  |
@@ -37,9 +38,9 @@ e vai riscando quem embarcou. O sistema substitui essa prancheta.
 - **A viagem tem nome ou destino?** O cliente não marcou essa opção, então assumimos que a
   jardineira faz sempre o mesmo trajeto e que `data + hora + veículo` já identificam a
   viagem. Existe um campo de observação livre caso ele mude de ideia.
-- **O motorista pode ver quem está devendo?** Assumimos que **sim, apenas como leitura**,
-  porque na prática ajuda no embarque. Ele não pode alterar. Se o cliente preferir
-  esconder, é uma mudança pequena.
+- **A forma de pagamento importa?** Hoje o motorista só marca "recebi". Se depois o
+  escritório precisar separar dinheiro de pix, é só acrescentar um campo — o registro de
+  quem recebeu e quando já vai existir.
 
 ---
 
@@ -54,7 +55,7 @@ O dono ou quem trabalha no escritório. **Faz tudo.**
 - Cadastra e edita usuários (inclusive motoristas), veículos e pontos de embarque
 - Cria, edita e cancela viagens
 - Digita e remove passageiros da lista de uma viagem
-- Marca pagamento como pago ou pendente
+- Marca pagamento como pago ou pendente, e pode **corrigir** o que o motorista marcou
 - Vê todas as viagens, de todos os motoristas, e todo o histórico
 
 ### MOTORISTA
@@ -64,9 +65,14 @@ Quem está dirigindo no dia. Usa **pelo celular**, em pé, no ponto de embarque.
 - Vê **apenas as viagens em que ele é o motorista responsável**
 - Abre a lista de passageiros dessa viagem
 - Marca "embarcou" e desmarca em caso de erro
-- Vê o status de pagamento (somente leitura)
-- **Não pode**: criar ou editar viagens, mexer em veículos, mexer em usuários, alterar
-  pagamento, nem ver viagens de outros motoristas
+- **É o responsável pela cobrança**: vê quem está devendo e marca "pago" quando recebe o
+  dinheiro no embarque
+- **Não pode**: criar ou editar viagens, mexer em veículos, mexer em usuários, nem ver
+  viagens de outros motoristas
+
+Toda marcação de embarque ou de pagamento grava **quem marcou e a que horas**. Isso não é
+vigilância: é a prestação de contas do motorista com o escritório, e protege ele em caso de
+dúvida sobre um valor recebido.
 
 ### A regra de ouro das permissões
 

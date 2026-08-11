@@ -98,14 +98,25 @@ no computador quem embarcou e a que horas — em tempo real.
 
 ---
 
-## Etapa 6 — Controle de pagamento ⬜
+## Etapa 6 — Cobrança e pagamento ⬜
 
-- O ADM marca cada passageiro como pago ou pendente
-- Total de pagos e pendentes na viagem
-- O motorista vê a situação, mas não consegue alterar
+O motorista é quem cobra no embarque, então esta etapa mexe nas duas telas.
 
-**Como saber que terminou:** o ADM marca 7 de 10 como pagos e enxerga "3 pendentes". O
-motorista vê a mesma informação sem conseguir mudar.
+- O ADM marca cada passageiro como pago ou pendente ao montar a lista
+- Na tela do motorista, quem está devendo aparece **em destaque**, para ele não esquecer
+  de cobrar
+- O motorista marca "recebi" com um toque, ali no ponto de embarque
+- Toda marcação grava **quem marcou e a que horas** — é a prestação de contas do motorista
+- Total de pagos e pendentes na viagem, e quanto o motorista recebeu naquela viagem
+- O ADM pode corrigir uma marcação errada do motorista
+
+**Como saber que terminou:** o motorista recebe de um passageiro devedor, marca no celular,
+e o ADM vê no escritório que aquele passageiro foi pago — com o nome do motorista e o
+horário.
+
+> Por que isso não está na etapa 5: a etapa 5 já entrega o fim da prancheta, que é a dor
+> maior. Separar a cobrança deixa a etapa 5 menor e mais rápida de colocar em uso. Se na
+> prática a cobrança for tão urgente quanto o embarque, dá para juntar as duas.
 
 ---
 
