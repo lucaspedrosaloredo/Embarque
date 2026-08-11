@@ -9,7 +9,7 @@ Legenda: ⬜ a fazer · 🔄 em andamento · ✅ pronto
 
 ---
 
-## Etapa 0 — Provar que o caminho de publicação funciona ⬜
+## Etapa 0 — Provar que o caminho de publicação funciona ✅
 
 **Por que primeiro:** o dono trabalha só pelo navegador. Antes de escrever qualquer regra
 de negócio, precisamos ter certeza de que o caminho GitHub → Vercel → banco funciona. Se
@@ -27,7 +27,7 @@ confirmando que o banco respondeu.
 
 ---
 
-## Etapa 1 — Login e os dois perfis ⬜
+## Etapa 1 — Login e os dois perfis ✅
 
 - Tabela `Usuario` com `perfil` (ADM ou MOTORISTA) e senha com hash
 - Tela de login
@@ -41,7 +41,7 @@ errada. Quem não está logado não consegue abrir nenhuma página interna.
 
 ---
 
-## Etapa 2 — Cadastros básicos ⬜
+## Etapa 2 — Cadastros básicos ✅
 
 São os dados que a viagem precisa para existir.
 
@@ -56,7 +56,7 @@ motorista consegue entrar com a senha dele e **não** enxerga essas telas.
 
 ---
 
-## Etapa 3 — Criar viagens ⬜
+## Etapa 3 — Criar viagens ✅
 
 - Tabela `Viagem`: data e hora de saída, veículo, motorista responsável, situação
   (planejada, em andamento, concluída, cancelada)
@@ -68,7 +68,7 @@ motorista, e ela aparece na lista.
 
 ---
 
-## Etapa 4 — Montar a lista de passageiros ⬜
+## Etapa 4 — Montar a lista de passageiros ✅
 
 - Tabela `PassageiroViagem`: nome, documento, ponto de embarque, situação de pagamento
 - O ADM adiciona, edita e remove passageiros de uma viagem
@@ -79,7 +79,7 @@ ponto de embarque, e a lista aparece certinha.
 
 ---
 
-## Etapa 5 — Tela do motorista: marcar o embarque 🎯 ⬜
+## Etapa 5 — Tela do motorista: marcar o embarque 🎯 ✅
 
 **Esta é a versão mínima útil. Aqui o sistema já substitui o papel.**
 
@@ -98,7 +98,7 @@ no computador quem embarcou e a que horas — em tempo real.
 
 ---
 
-## Etapa 6 — Cobrança e pagamento ⬜
+## Etapa 6 — Cobrança e pagamento ✅
 
 O motorista é quem cobra no embarque, então esta etapa mexe nas duas telas.
 
@@ -120,7 +120,7 @@ horário.
 
 ---
 
-## Etapa 7 — Histórico e consultas ⬜
+## Etapa 7 — Histórico e consultas ✅
 
 - Viagens já concluídas ficam consultáveis
 - Buscar por data, motorista ou veículo

@@ -98,7 +98,7 @@ Se você só fizer o item 2, o sistema está inseguro.
 | Hospedagem     | Vercel                            | Publica sozinha a cada push no GitHub, sem terminal            |
 | Banco          | PostgreSQL gerenciado (Neon)      | Criado e administrado pelo navegador                           |
 | Acesso a dados | Prisma                            | Schema legível; ensina modelagem de dados                      |
-| Login          | Auth.js (NextAuth)                | Padrão do ecossistema Next.js para email + senha               |
+| Login          | Cookie de sessão assinado (jose)  | Poucas linhas, sem depender de biblioteca em versão beta       |
 | Estilo         | Tailwind CSS                      | Estilo direto no HTML, fácil de deixar responsivo para celular |
 
 ### Restrição inegociável do ambiente
@@ -208,3 +208,20 @@ commit `f1a7175`.
 
 O que se aproveitou daquela sessão: o entendimento do domínio e a regra de validar
 permissão no servidor **e** na tela.
+
+**Sessão 3** — Construídas as etapas 0 a 7. Três decisões técnicas tomadas durante o
+trabalho, que fogem do que estava escrito antes:
+
+1. **Login sem Auth.js.** O plano previa Auth.js, mas a versão compatível com o Next.js 16
+   ainda está em beta. Como o login aqui é simples (e-mail e senha, dois perfis), foi feito
+   à mão: senha com bcrypt e sessão num cookie assinado com a biblioteca `jose`. São ~60
+   linhas em `lib/sessao.ts`, sem risco de uma dependência beta quebrar o sistema.
+2. **Next.js 16 renomeou `middleware` para `proxy`.** Por isso o arquivo na raiz se chama
+   `proxy.ts`. Ele só confere se existe cookie; a autorização de verdade está em
+   `lib/autorizacao.ts`.
+3. **Prisma 7 exige um adaptador de banco.** A URL não fica mais no `schema.prisma`, e sim
+   no `prisma.config.ts`; o client é criado com `PrismaPg`. O client gerado vai para
+   `generated/`, que não é versionado — ele é regerado a cada instalação e build.
+
+Valor em dinheiro é guardado em **centavos, como número inteiro** (`valorCentavos`), para
+evitar erro de arredondamento e problemas ao mandar o valor da tela para o servidor.
